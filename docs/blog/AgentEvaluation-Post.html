@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Thirty tool-using tasks, four local models, and a router that had to earn its place.">
+    <title>Is a model router worth it? Measuring tool use on local models — Write-up</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Spectral:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="icon" type="image/x-icon" href="../assets/favicon.png">
+    <style>
+        .post-table { overflow-x: auto; margin: var(--space-lg) 0; }
+        .post-table table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+        .post-table th, .post-table td { border-bottom: 1px solid var(--color-border); padding: var(--space-xs) var(--space-sm); text-align: left; }
+        .post-table th { color: var(--color-text-muted); font-weight: 600; }
+        .post-figure { margin: var(--space-lg) 0; }
+        .post-figure img { width: 100%; height: auto; border-radius: var(--radius-md); background: #fff; }
+        .post-figure figcaption { color: var(--color-text-muted); font-size: 0.875rem; margin-top: var(--space-xs); }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a href="../index.html#home" class="logo">HC</a>
+            <div class="nav-links" id="nav-links">
+                <a href="../index.html#about">About</a>
+                <a href="../index.html#projects">Projects</a>
+                <a href="../index.html#contact">Contact</a>
+                <a href="../blog.html">Blog</a>
+                <button class="theme-toggle" aria-label="Toggle theme">
+                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4" />
+                        <path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+                    </svg>
+                    <svg class="moon-icon" viewBox="0 0 24 24" style="display: none;">
+                        <path d="M21 12.79A9 9 0 1111.21 3a7 7 0 0010.18 9.79z" />
+                    </svg>
+                </button>
+            </div>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main class="page-content">
+        <article class="post">
+            <header class="post-header container">
+                <p class="post-back"><a href="../blog.html"><i class="fas fa-arrow-left"></i> Back to Hub</a></p>
+                <h1 class="post-title">Is a model router worth it? Measuring tool use on local models</h1>
+                <div class="post-meta">Nov 2026 · Python · Local LLMs · Agents</div>
+            </header>
+
+            <div class="post-body container">
+                <h2>The problem</h2>
+                <p>A common design for local agents sends each task to whichever model suits it. That is only worth the complexity if it measurably beats picking one model and keeping it. I wanted to find out on my own hardware.</p>
+
+                <h2>How it works</h2>
+                <p>The harness runs 30 tasks in three groups: single lookups, multi-step questions and error recovery, where tools fail on purpose, names are wrong or the answer does not exist. The tools are a calculator, search over invented documents and a read-only SQL database. Each task has a reference solution that the tests execute, so every task is known to be solvable. Four models of 26B to 30B each attempted every task 3 times: 360 attempts, scored by exact or numeric match.</p>
+                <p>Routers are fitted on half of the tasks and scored on the other half. They see only the task's category, and fall back to another model if one gives no usable answer.</p>
+
+                <h2>Results</h2>
+                <figure class="post-figure">
+                    <img src="../assets/agent-eval-models.png" alt="Bar charts of success rate and median seconds per task for four models" loading="lazy">
+                    <figcaption>All 30 tasks. Intervals resample whole tasks.</figcaption>
+                </figure>
+                <div class="post-table"><table>
+                    <tr><th>Policy (test tasks)</th><th>Correct</th><th>Mean seconds</th><th>Mean Wh</th></tr>
+                    <tr><td>Always Qwen Q4_K_M</td><td>45/45</td><td>1.8</td><td>0.252</td></tr>
+                    <tr><td>Always Qwen Q6_K</td><td>45/45</td><td>2.2</td><td>0.327</td></tr>
+                    <tr><td>Always Muse Glimmer</td><td>42/45</td><td>4.7</td><td>0.656</td></tr>
+                    <tr><td>Always Inkling</td><td>43/45</td><td>4.9</td><td>0.430</td></tr>
+                    <tr><td>Learned router</td><td>45/45</td><td>1.9</td><td>0.274</td></tr>
+                </table></div>
+                <p>Routing gained no accuracy: the router and either Qwen model alone answered 45 of 45. On time and energy the answer depends on what you compare it with. If you choose one model from the training tasks, as you would in practice, you pick Q6_K, and the router beats it: 1.9 seconds against 2.2, and less GPU energy. But using Q4_K_M for everything, which only looks like the obvious choice with hindsight, beats them both and needs no router. The replay also ignores the seconds it takes to swap models on a single card, which counts heavily against routing in practice.</p>
+
+                <h2>What I learned</h2>
+                <p>Every tool call from every model was valid. The failures were behaviour: 13 of the 14 were a model circling, trying one call after another until the step limit ended it, mostly on tasks where something was broken or missing.</p>
+                <p>The test itself turned out to be too easy at the top. When the best model scores full marks, a router has little room to show value, so this result says "not much on these tasks", and no more than that. An unflattering result from a harness that can be rerun is still useful: it says what to build next.</p>
+                <p><em>Disclosure:</em> this project, including the tasks, was written with AI coding agents. The first version reported perfect scores from a stand-in that only repeated the question; an audit found this and led to the rebuild.</p>
+
+                <h2>What I'd improve next</h2>
+                <p>Harder tasks that the strongest model sometimes fails, a genuinely small model so that routing has a cheap option, a hosted model for comparison, and a router that classifies the prompt itself instead of being told the category.</p>
+                <div class="post-cta"><a class="btn btn--primary" href="https://github.com/Chippppy/agent-evaluation-harness" rel="noopener noreferrer" target="_blank">Source code</a></div>
+            </div>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="../index.html#about">About</a>
+                <a href="../index.html#projects">Projects</a>
+                <a href="../index.html#contact">Contact</a>
+                <a href="../blog.html">Blog</a>
+            </div>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/harry-chip/" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/Chippppy" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://www.instagram.com/harrychip.man/" target="_blank" rel="noopener noreferrer" title="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+</html>
