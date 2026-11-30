@@ -93,7 +93,9 @@ class Runner:
         self.store.set("settings", self.config.settings.model_dump())
         self.store.set("environment", {
             "started": datetime.now(UTC).isoformat(timespec="seconds"),
-            "git_commit": git("rev-parse", "HEAD"), "git_uncommitted_changes": bool(git("status", "--porcelain")),
+            # The run writes under results/, so that folder does not count as a change to the code.
+            "git_commit": git("rev-parse", "HEAD"),
+            "git_uncommitted_changes": bool(git("status", "--porcelain", "--", ".", ":(exclude)results")),
             "gpu": gpu, "gpu_memory_mib": int(memory), "driver": driver, "platform": platform.platform(),
             "python": platform.python_version(),
             "packages": {name: version(name) for name in ("httpx", "pydantic", "jsonschema")},

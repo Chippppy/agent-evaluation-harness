@@ -2,6 +2,7 @@
 
 import shutil
 import socket
+import subprocess
 import sys
 from pathlib import Path
 
@@ -107,6 +108,25 @@ def test_full_run_then_report(project):
     assert readme.startswith("intro") and readme.endswith("outro\n") and "old" not in readme
     write_report(config, database, root)
     assert (root / "docs/results.md").read_text() == first  # reproducible
+
+
+def test_the_run_records_whether_the_code_was_committed(project):
+    root, make, _ = project
+
+    def git(*args):
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", *args], cwd=root,
+                       check=True, capture_output=True)
+
+    (root / ".gitignore").write_text("gpu_used\n")
+    git("init", "-q")
+    git("add", "-A")
+    git("commit", "-qm", "x")
+    runner, store, _ = make()  # creates the database under results/
+    runner.run(["good"], 1, limit=1)
+    assert store.get("environment")["git_uncommitted_changes"] is False
+    (root / "tasks/extra.txt").write_text("changed")
+    runner.run(["good"], 1, limit=2)
+    assert store.get("environment")["git_uncommitted_changes"] is True
 
 
 def test_resume_does_only_what_is_missing(project):
