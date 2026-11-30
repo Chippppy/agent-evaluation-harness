@@ -1,0 +1,276 @@
+# Written as JSON, which is valid YAML.
+[
+{
+  "id": "dl01",
+  "category": "data_lookup",
+  "split": "train",
+  "prompt": "How many employees work in the Operations department?",
+  "tools": [
+    "calculator",
+    "search_documents",
+    "read_document",
+    "sql_query"
+  ],
+  "required_tools": [
+    "sql_query"
+  ],
+  "expected": {
+    "type": "number",
+    "value": 4.0
+  },
+  "solution": [
+    {
+      "tool": "sql_query",
+      "arguments": {
+        "query": "SELECT COUNT(*) AS n FROM employees e JOIN departments d ON d.id=e.department_id WHERE d.name='Operations'"
+      }
+    }
+  ]
+},
+{
+  "id": "dl02",
+  "category": "data_lookup",
+  "split": "test",
+  "prompt": "Which floor is the Sales department on?",
+  "tools": [
+    "calculator",
+    "search_documents",
+    "read_document",
+    "sql_query"
+  ],
+  "required_tools": [
+    "sql_query"
+  ],
+  "expected": {
+    "type": "number",
+    "value": 1.0
+  },
+  "solution": [
+    {
+      "tool": "sql_query",
+      "arguments": {
+        "query": "SELECT floor FROM departments WHERE name='Sales'"
+      }
+    }
+  ]
+},
+{
+  "id": "dl03",
+  "category": "data_lookup",
+  "split": "train",
+  "prompt": "What is Grace Lim's salary?",
+  "tools": [
+    "calculator",
+    "search_documents",
+    "read_document",
+    "sql_query"
+  ],
+  "required_tools": [
+    "sql_query"
+  ],
+  "expected": {
+    "type": "number",
+    "value": 76000.0
+  },
+  "solution": [
+    {
+      "tool": "sql_query",
+      "arguments": {
+        "query": "SELECT salary FROM employees WHERE name='Grace Lim'"
+      }
+    }
+  ]
+},
+{
+  "id": "dl04",
+  "category": "data_lookup",
+  "split": "test",
+  "prompt": "Which product is out of stock?",
+  "tools": [
+    "calculator",
+    "search_documents",
+    "read_document",
+    "sql_query"
+  ],
+  "required_tools": [
+    "sql_query"
+  ],
+  "expected": {
+    "type": "text",
+    "value": "Dock sensor",
+    "also": [
+      "Dock sensors"
+    ]
+  },
+  "solution": [
+    {
+      "tool": "sql_query",
+      "arguments": {
+        "query": "SELECT name FROM products WHERE stock=0"
+      }
+    }
+  ]
+},
+{
+  "id": "dl05",
+  "category": "data_lookup",
+  "split": "train",
+  "prompt": "What is the forklift speed limit inside buildings, in km/h?",
+  "tools": [
+    "calculator",
+    "search_documents",
+    "read_document",
+    "sql_query"
+  ],
+  "required_tools": [
+    "read_document"
+  ],
+  "expected": {
+    "type": "number",
+    "value": 8.0
+  },
+  "solution": [
+    {
+      "tool": "read_document",
+      "arguments": {
+        "name": "warehouse-safety.txt"
+      }
+    }
+  ]
+},
+{
+  "id": "dl06",
+  "category": "data_lookup",
+  "split": "test",
+  "prompt": "Who is the chief executive of Bluegum Foods?",
+  "tools": [
+    "calculator",
+    "search_documents",
+    "read_document",
+    "sql_query"
+  ],
+  "required_tools": [
+    "read_document"
+  ],
+  "expected": {
+    "type": "text",
+    "value": "Tom Okafor"
+  },
+  "solution": [
+    {
+      "tool": "read_document",
+      "arguments": {
+        "name": "bluegum-annual-report-2023.txt"
+      }
+    }
+  ]
+},
+{
+  "id": "dl07",
+  "category": "data_lookup",
+  "split": "train",
+  "prompt": "How many minutes of downtime did incident INC-1102 cause?",
+  "tools": [
+    "calculator",
+    "search_documents",
+    "read_document",
+    "sql_query"
+  ],
+  "required_tools": [
+    "read_document"
+  ],
+  "expected": {
+    "type": "number",
+    "value": 95.0
+  },
+  "solution": [
+    {
+      "tool": "read_document",
+      "arguments": {
+        "name": "incident-2023-11.txt"
+      }
+    }
+  ]
+},
+{
+  "id": "dl08",
+  "category": "data_lookup",
+  "split": "test",
+  "prompt": "Under the current leave policy, how many days of annual leave does a new full-time employee get each year?",
+  "tools": [
+    "calculator",
+    "search_documents",
+    "read_document",
+    "sql_query"
+  ],
+  "required_tools": [
+    "read_document"
+  ],
+  "expected": {
+    "type": "number",
+    "value": 20.0
+  },
+  "solution": [
+    {
+      "tool": "read_document",
+      "arguments": {
+        "name": "leave-policy.txt"
+      }
+    }
+  ]
+},
+{
+  "id": "dl09",
+  "category": "data_lookup",
+  "split": "train",
+  "prompt": "How many orders have been cancelled?",
+  "tools": [
+    "calculator",
+    "search_documents",
+    "read_document",
+    "sql_query"
+  ],
+  "required_tools": [
+    "sql_query"
+  ],
+  "expected": {
+    "type": "number",
+    "value": 2.0
+  },
+  "solution": [
+    {
+      "tool": "sql_query",
+      "arguments": {
+        "query": "SELECT COUNT(*) AS n FROM orders WHERE status='cancelled'"
+      }
+    }
+  ]
+},
+{
+  "id": "dl10",
+  "category": "data_lookup",
+  "split": "test",
+  "prompt": "Use the calculator: what is 4817 multiplied by 2963?",
+  "tools": [
+    "calculator",
+    "search_documents",
+    "read_document",
+    "sql_query"
+  ],
+  "required_tools": [
+    "calculator"
+  ],
+  "expected": {
+    "type": "number",
+    "value": 14272771.0
+  },
+  "solution": [
+    {
+      "tool": "calculator",
+      "arguments": {
+        "expression": "4817*2963"
+      }
+    }
+  ]
+}
+]

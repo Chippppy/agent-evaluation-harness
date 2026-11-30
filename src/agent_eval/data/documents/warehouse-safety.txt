@@ -1,0 +1,4 @@
+Warehouse safety rules
+Forklift speed limit inside buildings is 8 km/h.
+Fire drills are held every 6 months.
+The assembly point is the north car park.

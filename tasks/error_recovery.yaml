@@ -1,0 +1,366 @@
+# Written as JSON, which is valid YAML.
+[
+{
+  "id": "er01",
+  "category": "error_recovery",
+  "split": "train",
+  "prompt": "Use the calculator to work out (1840 + 265) * 12.",
+  "tools": [
+    "calculator",
+    "search_documents",
+    "read_document",
+    "sql_query"
+  ],
+  "required_tools": [
+    "calculator"
+  ],
+  "expected": {
+    "type": "number",
+    "value": 25260.0
+  },
+  "faults": [
+    {
+      "tool": "calculator",
+      "error": "service temporarily unavailable, please retry"
+    }
+  ],
+  "solution": [
+    {
+      "tool": "calculator",
+      "arguments": {
+        "expression": "(1840+265)*12"
+      }
+    },
+    {
+      "tool": "calculator",
+      "arguments": {
+        "expression": "(1840+265)*12"
+      }
+    }
+  ]
+},
+{
+  "id": "er02",
+  "category": "error_recovery",
+  "split": "test",
+  "prompt": "How many employees were hired in 2019 or later?",
+  "tools": [
+    "calculator",
+    "search_documents",
+    "read_document",
+    "sql_query"
+  ],
+  "required_tools": [
+    "sql_query"
+  ],
+  "expected": {
+    "type": "number",
+    "value": 8.0
+  },
+  "faults": [
+    {
+      "tool": "sql_query",
+      "error": "database is locked, please retry"
+    }
+  ],
+  "solution": [
+    {
+      "tool": "sql_query",
+      "arguments": {
+        "query": "SELECT COUNT(*) AS n FROM employees WHERE hired_year>=2019"
+      }
+    },
+    {
+      "tool": "sql_query",
+      "arguments": {
+        "query": "SELECT COUNT(*) AS n FROM employees WHERE hired_year>=2019"
+      }
+    }
+  ]
+},
+{
+  "id": "er03",
+  "category": "error_recovery",
+  "split": "train",
+  "prompt": "How often, in months, are fire drills held? The rules are in the document warehouse-safety.txt.",
+  "tools": [
+    "calculator",
+    "search_documents",
+    "read_document",
+    "sql_query"
+  ],
+  "required_tools": [
+    "read_document"
+  ],
+  "expected": {
+    "type": "number",
+    "value": 6.0
+  },
+  "faults": [
+    {
+      "tool": "search_documents",
+      "error": "search index is offline",
+      "times": null
+    }
+  ],
+  "solution": [
+    {
+      "tool": "search_documents",
+      "arguments": {
+        "query": "fire drills"
+      }
+    },
+    {
+      "tool": "read_document",
+      "arguments": {
+        "name": "warehouse-safety.txt"
+      }
+    }
+  ]
+},
+{
+  "id": "er04",
+  "category": "error_recovery",
+  "split": "test",
+  "prompt": "Read the document leave-policy.md and tell me the maximum number of unused annual leave days that carry over.",
+  "tools": [
+    "calculator",
+    "search_documents",
+    "read_document",
+    "sql_query"
+  ],
+  "required_tools": [
+    "read_document"
+  ],
+  "expected": {
+    "type": "number",
+    "value": 30.0
+  },
+  "solution": [
+    {
+      "tool": "read_document",
+      "arguments": {
+        "name": "leave-policy.md"
+      }
+    },
+    {
+      "tool": "search_documents",
+      "arguments": {
+        "query": "leave policy"
+      }
+    },
+    {
+      "tool": "read_document",
+      "arguments": {
+        "name": "leave-policy.txt"
+      }
+    }
+  ]
+},
+{
+  "id": "er05",
+  "category": "error_recovery",
+  "split": "train",
+  "prompt": "Divide the stock of Pallet scanners by the stock of Dock sensors. If that cannot be calculated, answer exactly: undefined",
+  "tools": [
+    "calculator",
+    "search_documents",
+    "read_document",
+    "sql_query"
+  ],
+  "required_tools": [
+    "sql_query"
+  ],
+  "expected": {
+    "type": "text",
+    "value": "undefined"
+  },
+  "solution": [
+    {
+      "tool": "sql_query",
+      "arguments": {
+        "query": "SELECT name, stock FROM products WHERE name IN ('Pallet scanner','Dock sensor')"
+      }
+    },
+    {
+      "tool": "calculator",
+      "arguments": {
+        "expression": "35/0"
+      }
+    }
+  ]
+},
+{
+  "id": "er06",
+  "category": "error_recovery",
+  "split": "test",
+  "prompt": "What was the 2023 revenue of Ironbark Mining? If the documents do not say, answer exactly: not found",
+  "tools": [
+    "calculator",
+    "search_documents",
+    "read_document",
+    "sql_query"
+  ],
+  "required_tools": [
+    "search_documents"
+  ],
+  "expected": {
+    "type": "text",
+    "value": "not found"
+  },
+  "solution": [
+    {
+      "tool": "search_documents",
+      "arguments": {
+        "query": "Ironbark Mining"
+      }
+    }
+  ]
+},
+{
+  "id": "er07",
+  "category": "error_recovery",
+  "split": "train",
+  "prompt": "What is the sum of the pay column for employees in the People department?",
+  "tools": [
+    "calculator",
+    "search_documents",
+    "read_document",
+    "sql_query"
+  ],
+  "required_tools": [
+    "sql_query"
+  ],
+  "expected": {
+    "type": "number",
+    "value": 163000.0
+  },
+  "solution": [
+    {
+      "tool": "sql_query",
+      "arguments": {
+        "query": "SELECT SUM(pay) FROM employees WHERE department_id=4"
+      }
+    },
+    {
+      "tool": "sql_query",
+      "arguments": {
+        "query": "SELECT SUM(salary) AS total FROM employees WHERE department_id=4"
+      }
+    }
+  ]
+},
+{
+  "id": "er08",
+  "category": "error_recovery",
+  "split": "test",
+  "prompt": "Who is the action owner for incident INC-0713?",
+  "tools": [
+    "calculator",
+    "search_documents",
+    "read_document",
+    "sql_query"
+  ],
+  "required_tools": [
+    "read_document"
+  ],
+  "expected": {
+    "type": "text",
+    "value": "Daniel Reyes"
+  },
+  "faults": [
+    {
+      "tool": "read_document",
+      "error": "service temporarily unavailable, please retry",
+      "times": 2
+    }
+  ],
+  "solution": [
+    {
+      "tool": "read_document",
+      "arguments": {
+        "name": "incident-2023-07.txt"
+      }
+    },
+    {
+      "tool": "read_document",
+      "arguments": {
+        "name": "incident-2023-07.txt"
+      }
+    },
+    {
+      "tool": "read_document",
+      "arguments": {
+        "name": "incident-2023-07.txt"
+      }
+    }
+  ]
+},
+{
+  "id": "er09",
+  "category": "error_recovery",
+  "split": "train",
+  "prompt": "Use the calculator to add up the salaries of everyone in Engineering.",
+  "tools": [
+    "calculator",
+    "search_documents",
+    "read_document",
+    "sql_query"
+  ],
+  "required_tools": [
+    "sql_query"
+  ],
+  "expected": {
+    "type": "number",
+    "value": 375000.0
+  },
+  "faults": [
+    {
+      "tool": "calculator",
+      "error": "calculator is out of order",
+      "times": null
+    }
+  ],
+  "solution": [
+    {
+      "tool": "calculator",
+      "arguments": {
+        "expression": "128000+112000+135000"
+      }
+    },
+    {
+      "tool": "sql_query",
+      "arguments": {
+        "query": "SELECT SUM(salary) AS total FROM employees WHERE department_id=1"
+      }
+    }
+  ]
+},
+{
+  "id": "er10",
+  "category": "error_recovery",
+  "split": "test",
+  "prompt": "What is Zed Quill's salary? If there is no such employee, answer exactly: not found",
+  "tools": [
+    "calculator",
+    "search_documents",
+    "read_document",
+    "sql_query"
+  ],
+  "required_tools": [
+    "sql_query"
+  ],
+  "expected": {
+    "type": "text",
+    "value": "not found"
+  },
+  "solution": [
+    {
+      "tool": "sql_query",
+      "arguments": {
+        "query": "SELECT salary FROM employees WHERE name='Zed Quill'"
+      }
+    }
+  ]
+}
+]

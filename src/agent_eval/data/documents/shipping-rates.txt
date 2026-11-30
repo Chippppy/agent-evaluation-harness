@@ -1,0 +1,4 @@
+Shipping rate card 2024
+Standard parcel: 12 dollars base plus 2 dollars per kilogram.
+Express parcel: 22 dollars base plus 3 dollars per kilogram.
+Orders over 500 dollars ship free by standard service.

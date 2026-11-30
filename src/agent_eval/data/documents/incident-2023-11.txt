@@ -1,0 +1,4 @@
+Incident report INC-1102
+Date: 2 November 2023. A network switch failed in Warehouse 1.
+Downtime: 95 minutes. Root cause: failed power supply.
+Action owner: Aisha Bello.

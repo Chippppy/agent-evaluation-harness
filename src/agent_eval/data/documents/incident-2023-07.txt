@@ -1,0 +1,4 @@
+Incident report INC-0713
+Date: 13 July 2023. A conveyor motor overheated in Warehouse 2.
+Downtime: 340 minutes. Root cause: blocked cooling vent.
+Action owner: Daniel Reyes.

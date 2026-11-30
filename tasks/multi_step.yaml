@@ -1,0 +1,348 @@
+# Written as JSON, which is valid YAML.
+[
+{
+  "id": "ms01",
+  "category": "multi_step",
+  "split": "train",
+  "prompt": "What was Harbourline Logistics' operating profit (revenue minus operating costs) in 2023?",
+  "tools": [
+    "calculator",
+    "search_documents",
+    "read_document",
+    "sql_query"
+  ],
+  "required_tools": [
+    "read_document"
+  ],
+  "expected": {
+    "type": "number",
+    "value": 905000.0
+  },
+  "solution": [
+    {
+      "tool": "read_document",
+      "arguments": {
+        "name": "harbourline-annual-report-2023.txt"
+      }
+    },
+    {
+      "tool": "calculator",
+      "arguments": {
+        "expression": "4820000-3915000"
+      }
+    }
+  ]
+},
+{
+  "id": "ms02",
+  "category": "multi_step",
+  "split": "test",
+  "prompt": "By what percentage did Harbourline Logistics' revenue grow from 2022 to 2023? Give one decimal place.",
+  "tools": [
+    "calculator",
+    "search_documents",
+    "read_document",
+    "sql_query"
+  ],
+  "required_tools": [
+    "read_document"
+  ],
+  "expected": {
+    "type": "number",
+    "value": 16.1,
+    "tolerance": 0.05
+  },
+  "solution": [
+    {
+      "tool": "read_document",
+      "arguments": {
+        "name": "harbourline-annual-report-2022.txt"
+      }
+    },
+    {
+      "tool": "read_document",
+      "arguments": {
+        "name": "harbourline-annual-report-2023.txt"
+      }
+    },
+    {
+      "tool": "calculator",
+      "arguments": {
+        "expression": "(4820000-4150000)/4150000*100"
+      }
+    }
+  ]
+},
+{
+  "id": "ms03",
+  "category": "multi_step",
+  "split": "train",
+  "prompt": "Of Harbourline Logistics, Bluegum Foods and Saltbush Robotics, which had the highest revenue per employee (revenue divided by year-end headcount) in 2023?",
+  "tools": [
+    "calculator",
+    "search_documents",
+    "read_document",
+    "sql_query"
+  ],
+  "required_tools": [
+    "read_document"
+  ],
+  "expected": {
+    "type": "text",
+    "value": "Saltbush Robotics",
+    "also": [
+      "Saltbush"
+    ]
+  },
+  "solution": [
+    {
+      "tool": "read_document",
+      "arguments": {
+        "name": "harbourline-annual-report-2023.txt"
+      }
+    },
+    {
+      "tool": "read_document",
+      "arguments": {
+        "name": "bluegum-annual-report-2023.txt"
+      }
+    },
+    {
+      "tool": "read_document",
+      "arguments": {
+        "name": "saltbush-annual-report-2023.txt"
+      }
+    }
+  ]
+},
+{
+  "id": "ms04",
+  "category": "multi_step",
+  "split": "test",
+  "prompt": "How much higher is the average salary in Engineering than the average salary in Operations?",
+  "tools": [
+    "calculator",
+    "search_documents",
+    "read_document",
+    "sql_query"
+  ],
+  "required_tools": [
+    "sql_query"
+  ],
+  "expected": {
+    "type": "number",
+    "value": 50500.0
+  },
+  "solution": [
+    {
+      "tool": "sql_query",
+      "arguments": {
+        "query": "SELECT (SELECT AVG(salary) FROM employees WHERE department_id=1)-(SELECT AVG(salary) FROM employees WHERE department_id=3) AS difference"
+      }
+    }
+  ]
+},
+{
+  "id": "ms05",
+  "category": "multi_step",
+  "split": "train",
+  "prompt": "What was the total value (quantity times unit price) of orders from March 2024 that have been shipped?",
+  "tools": [
+    "calculator",
+    "search_documents",
+    "read_document",
+    "sql_query"
+  ],
+  "required_tools": [
+    "sql_query"
+  ],
+  "expected": {
+    "type": "number",
+    "value": 3370.0
+  },
+  "solution": [
+    {
+      "tool": "sql_query",
+      "arguments": {
+        "query": "SELECT SUM(o.quantity*p.unit_price) AS v FROM orders o JOIN products p ON p.id=o.product_id WHERE o.month='2024-03' AND o.status='shipped'"
+      }
+    }
+  ]
+},
+{
+  "id": "ms06",
+  "category": "multi_step",
+  "split": "test",
+  "prompt": "What is the total value of all stock currently held (stock times unit price, summed over products)?",
+  "tools": [
+    "calculator",
+    "search_documents",
+    "read_document",
+    "sql_query"
+  ],
+  "required_tools": [
+    "sql_query"
+  ],
+  "expected": {
+    "type": "number",
+    "value": 30530.0
+  },
+  "solution": [
+    {
+      "tool": "sql_query",
+      "arguments": {
+        "query": "SELECT SUM(stock*unit_price) AS v FROM products"
+      }
+    }
+  ]
+},
+{
+  "id": "ms07",
+  "category": "multi_step",
+  "split": "train",
+  "prompt": "List the names of employees who work in a department on floor 1 and were hired before 2021.",
+  "tools": [
+    "calculator",
+    "search_documents",
+    "read_document",
+    "sql_query"
+  ],
+  "required_tools": [
+    "sql_query"
+  ],
+  "expected": {
+    "type": "list",
+    "value": [
+      "Elif Kaya",
+      "Farid Haddad",
+      "Kira Novak"
+    ]
+  },
+  "solution": [
+    {
+      "tool": "sql_query",
+      "arguments": {
+        "query": "SELECT e.name FROM employees e JOIN departments d ON d.id=e.department_id WHERE d.floor=1 AND e.hired_year<2021 ORDER BY e.name"
+      }
+    }
+  ]
+},
+{
+  "id": "ms08",
+  "category": "multi_step",
+  "split": "test",
+  "prompt": "Using the current shipping rate card, how much does it cost in dollars to send a 4 kg parcel by express?",
+  "tools": [
+    "calculator",
+    "search_documents",
+    "read_document",
+    "sql_query"
+  ],
+  "required_tools": [
+    "read_document"
+  ],
+  "expected": {
+    "type": "number",
+    "value": 34.0
+  },
+  "solution": [
+    {
+      "tool": "read_document",
+      "arguments": {
+        "name": "shipping-rates.txt"
+      }
+    },
+    {
+      "tool": "calculator",
+      "arguments": {
+        "expression": "22+3*4"
+      }
+    }
+  ]
+},
+{
+  "id": "ms09",
+  "category": "multi_step",
+  "split": "train",
+  "prompt": "What was the combined downtime of incidents INC-0713 and INC-1102, in hours?",
+  "tools": [
+    "calculator",
+    "search_documents",
+    "read_document",
+    "sql_query"
+  ],
+  "required_tools": [
+    "read_document"
+  ],
+  "expected": {
+    "type": "number",
+    "value": 7.25,
+    "tolerance": 0.005
+  },
+  "solution": [
+    {
+      "tool": "read_document",
+      "arguments": {
+        "name": "incident-2023-07.txt"
+      }
+    },
+    {
+      "tool": "read_document",
+      "arguments": {
+        "name": "incident-2023-11.txt"
+      }
+    },
+    {
+      "tool": "calculator",
+      "arguments": {
+        "expression": "(340+95)/60"
+      }
+    }
+  ]
+},
+{
+  "id": "ms10",
+  "category": "multi_step",
+  "split": "test",
+  "prompt": "Add together the 2023 operating profit (revenue minus operating costs; a loss counts as negative) of Harbourline Logistics, Bluegum Foods and Saltbush Robotics.",
+  "tools": [
+    "calculator",
+    "search_documents",
+    "read_document",
+    "sql_query"
+  ],
+  "required_tools": [
+    "read_document"
+  ],
+  "expected": {
+    "type": "number",
+    "value": 990000.0
+  },
+  "solution": [
+    {
+      "tool": "read_document",
+      "arguments": {
+        "name": "harbourline-annual-report-2023.txt"
+      }
+    },
+    {
+      "tool": "read_document",
+      "arguments": {
+        "name": "bluegum-annual-report-2023.txt"
+      }
+    },
+    {
+      "tool": "read_document",
+      "arguments": {
+        "name": "saltbush-annual-report-2023.txt"
+      }
+    },
+    {
+      "tool": "calculator",
+      "arguments": {
+        "expression": "(4820000-3915000)+(3200000-2880000)+(1975000-2210000)"
+      }
+    }
+  ]
+}
+]
