@@ -3,6 +3,7 @@
 
 import json
 import sys
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -38,6 +39,8 @@ class Handler(BaseHTTPRequestHandler):
         self.reply({"status": "ok"})
 
     def do_POST(self):
+        if "--slow" in sys.argv:
+            time.sleep(30)
         payload = json.loads(self.rfile.read(int(self.headers["content-length"])))
         messages = payload["messages"]
         task = TASKS.get(messages[1]["content"]) if len(messages) > 1 else None

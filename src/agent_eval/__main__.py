@@ -7,6 +7,7 @@ from pathlib import Path
 
 from .config import Paths, load_config
 from .runner import Runner
+from .server import stop_cleanly_on_signals
 from .store import Store
 from .tasks import load_tasks
 
@@ -21,6 +22,7 @@ def main() -> None:
     parser.add_argument("--limit", type=int, help="only the first N tasks, for a pilot")
     parser.add_argument("--pilot", action="store_true", help="one repeat, written to the ignored work folder")
     args = parser.parse_args()
+    stop_cleanly_on_signals()
     root = args.root.resolve()
     config = load_config(root / "config/matrix.toml")
     folder = root / "results" / ("work" if args.pilot else "")
