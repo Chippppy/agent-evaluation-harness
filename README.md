@@ -75,5 +75,7 @@ tools to show that the task is solvable and its expected answer follows.
 - No LLM judge: all scoring is exact or numeric matching, so tasks are written to have
   checkable answers.
 - Server launch flags come from the author's own setups and differ between models.
+- All four models are 26B to 30B. There is no small general-purpose model: the one available,
+  a 4B fine-tune for 3D code, made no tool calls in the pilot and was excluded.
 
 [Architecture](docs/architecture.md) · [Threat model](docs/threat-model.md) · MIT licence

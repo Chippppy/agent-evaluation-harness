@@ -8,12 +8,15 @@ max_tokens = 4096          # per model turn, including reasoning
 temperature = 0.6          # repeats use different seeds, to measure reliability
 gpu_idle_limit_mib = 2000
 
-# Written before any results existed; the learned router is compared against these.
+# Hand-written rules the learned router is compared against. Written before any results.
+# One change after the pilot: the small model originally chosen for lookups was a niche
+# 3D-coding fine-tune that made no tool calls, so it was dropped and the smallest
+# remaining general model took its place.
 [router]
-fallback = ["qwen-q6", "muse", "inkling", "qwen-q4", "qwen-small"]
+fallback = ["qwen-q6", "muse", "inkling", "qwen-q4"]
 
 [router.rules]
-data_lookup = "qwen-small"      # simple lookups: the smallest model
+data_lookup = "qwen-q4"         # simple lookups: the smallest model
 multi_step = "qwen-q6"          # longer chains: the highest-precision model
 error_recovery = "qwen-q6"
 
@@ -52,10 +55,3 @@ file = "{models}/inkling-2-mini/Mainline_Support/Inkling-2-Mini-UD-Q4_K_M.gguf"
 draft = "{models}/inkling-2-mini/Mainline_Support/dspark-Inkling-2-Mini-Q8_0.gguf"
 spec_type = "draft-dspark"
 draft_max = 5
-
-[models.qwen-small]
-label = "Qwen3.5 4B 3D-coder Q8_0"
-binary = "{llama}/llama-server"
-file = "{models}/qwen35-3d-coder/Qwen3.5-4B-GLB-3D-Coder-Q8_0.gguf"
-args = ["--cache-type-k", "q8_0", "--cache-type-v", "q8_0", "--no-reasoning-preserve",
-        "--chat-template-kwargs", '{"reasoning_effort":"medium"}', "--reasoning-budget", "2048"]
