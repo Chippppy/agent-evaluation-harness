@@ -172,5 +172,5 @@ its port is taken, and never stops other processes.
 
 ---
 
-[Write-up](docs/blog/AgentEvaluation-Post.html) · [Results](docs/results.md) ·
+[Write-up](https://harrychipman.com/posts/AgentEvaluation-Post.html) · [Results](docs/results.md) ·
 [Architecture](docs/architecture.md) · [Threat model](docs/threat-model.md) · MIT licence
