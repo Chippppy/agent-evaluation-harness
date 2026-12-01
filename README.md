@@ -7,6 +7,10 @@ The harness runs 30 tasks against each model through a real tool-calling loop, r
 every message and tool call, scores the answers, and compares routing policies on tasks the
 router did not learn from.
 
+![The demo: checking the tasks, rebuilding the report from the committed attempts, and the router comparison](docs/assets/agent-eval-demo.gif)
+
+*Real command output, replayed at reading speed: the committed attempts are turned back into tables. No model is run here.*
+
 ## Findings
 
 From [`results/main.sqlite`](results/main.sqlite): 360 attempts on one RTX 5090. Every figure
