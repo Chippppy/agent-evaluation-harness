@@ -16,7 +16,10 @@ from . import router  # noqa: E402
 from .config import Config  # noqa: E402
 from .store import Store  # noqa: E402
 
-INK, MUTED, GRID, BLUE = "#191919", "#666666", "#e6e6e6", "#257de0"
+INK, MUTED, GRID, BAR = "#3b2a20", "#715b4c", "#dcc7ad", "#935625"
+# Cappuccino look: milk foam, caramel and espresso.
+plt.rcParams.update({"figure.facecolor": "#fbf6ee", "axes.facecolor": "#fbf6ee",
+                     "savefig.facecolor": "#fbf6ee", "text.color": "#3b2a20", "font.family": "DejaVu Serif"})
 START, END = "<!-- results:start -->", "<!-- results:end -->"
 CATEGORIES = ["data_lookup", "multi_step", "error_recovery"]
 RESAMPLES = 4000
@@ -110,11 +113,11 @@ def chart(summaries: dict[str, dict], labels: dict[str, str], path: Path) -> Non
     for y, model in enumerate(models):
         s = summaries[model]
         value, (low, high) = s["success"] * 100, s["interval"]
-        left.barh(y, value, 0.55, color=BLUE)
+        left.barh(y, value, 0.55, color=BAR)
         left.errorbar(value, y, xerr=[[max(0, value - low * 100)], [max(0, high * 100 - value)]], color=INK,
                       capsize=3, linewidth=1)
         left.annotate(f"{value:.0f}", (2, y), va="center", color="white", fontsize=9)
-        right.barh(y, s["p50"], 0.55, color=BLUE)
+        right.barh(y, s["p50"], 0.55, color=BAR)
         right.annotate(f"{s['p50']:.1f}", (s["p50"], y), xytext=(4, 0), textcoords="offset points", va="center",
                        color=INK, fontsize=9)
     left.set_xlim(0, 105)
