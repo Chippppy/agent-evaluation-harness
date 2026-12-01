@@ -58,7 +58,10 @@
                 <h2>What this is</h2>
                 <p>AI models are good at different things, so it is tempting to add a router that picks a model for each task. This project gives every model the same tasks, lets the router learn from the results, and then checks whether it does better than using one model.</p>
                 <figure class="post-figure">
-                    <img src="../assets/router-explainer.svg" alt="Every model does the same practice tasks, then a router is compared with using one model" loading="lazy">
+                    <picture>
+                        <source media="(max-width: 600px)" srcset="../assets/router-explainer-phone.svg">
+                        <img src="../assets/router-explainer.svg" alt="Every model does the same practice tasks, then a router is compared with using one model" loading="lazy">
+                    </picture>
                     <figcaption>How the router is tested.</figcaption>
                 </figure>
 
@@ -71,7 +74,10 @@
 
                 <h2>Results</h2>
                 <figure class="post-figure">
-                    <img src="../assets/agent-eval-models.png" alt="Bar charts of success rate and median seconds per task for four models" loading="lazy">
+                    <picture>
+                        <source media="(max-width: 600px)" srcset="../assets/agent-eval-models-phone.png">
+                        <img src="../assets/agent-eval-models.png" alt="Bar charts of success rate and median seconds per task for four models" loading="lazy">
+                    </picture>
                     <figcaption>All 30 tasks. Intervals resample whole tasks.</figcaption>
                 </figure>
                 <div class="post-table"><table>

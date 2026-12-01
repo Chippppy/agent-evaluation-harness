@@ -6,7 +6,10 @@ An AI **agent** is a model that can use tools to get a task done: search a docum
 
 Models are good at different things, so some systems add a **router**, which picks a model for each task. That adds complexity. This project gives every model the same tasks, lets the router learn from the results, then tests it on new tasks against just using one model for everything.
 
-![Every model does the same practice tasks, the results are recorded, and a router is compared with using one model](docs/assets/router-explainer.svg)
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/assets/router-explainer-phone.svg">
+  <img alt="Every model does the same practice tasks, the results are recorded, and a router is compared with using one model" src="docs/assets/router-explainer.svg">
+</picture>
 
 ## Is a router worth it?
 

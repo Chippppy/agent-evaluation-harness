@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import random
+import textwrap
 from collections import defaultdict
 from pathlib import Path
 from statistics import mean, median
@@ -100,12 +101,16 @@ def router_table(config: Config, results: list[dict], labels: dict[str, str]) ->
     return f"{comparison}\n\nFirst choice per category:\n\n{picks}"
 
 
-def chart(summaries: dict[str, dict], labels: dict[str, str], path: Path) -> None:
+def chart(summaries: dict[str, dict], labels: dict[str, str], path: Path, narrow: bool = False) -> None:
+    """narrow stacks the two panels, so the text stays readable on a phone."""
     models = sorted(summaries, key=lambda m: -summaries[m]["success"])
-    figure, (left, right) = plt.subplots(1, 2, figsize=(10, 0.5 * len(models) + 1.8), dpi=160, sharey=True)
+    if narrow:
+        figure, (left, right) = plt.subplots(2, 1, figsize=(4.4, 0.95 * len(models) + 2.6), dpi=200)
+    else:
+        figure, (left, right) = plt.subplots(1, 2, figsize=(10, 0.55 * len(models) + 1.9), dpi=160, sharey=True)
     for axes, title in ((left, "Tasks answered correctly (%)"), (right, "Median seconds per task")):
-        axes.set_title(title, loc="left", color=INK, fontsize=11)
-        axes.tick_params(colors=MUTED, labelsize=9, length=0)
+        axes.set_title(title, loc="left", color=INK, fontsize=12 if narrow else 14)
+        axes.tick_params(colors=MUTED, labelsize=11 if narrow else 12, length=0)
         axes.spines[["top", "right", "left"]].set_visible(False)
         axes.spines["bottom"].set_color(GRID)
         axes.grid(axis="x", color=GRID, linewidth=0.8)
@@ -116,14 +121,16 @@ def chart(summaries: dict[str, dict], labels: dict[str, str], path: Path) -> Non
         left.barh(y, value, 0.55, color=BAR)
         left.errorbar(value, y, xerr=[[max(0, value - low * 100)], [max(0, high * 100 - value)]], color=INK,
                       capsize=3, linewidth=1)
-        left.annotate(f"{value:.0f}", (2, y), va="center", color="white", fontsize=9)
+        left.annotate(f"{value:.0f}", (2, y), va="center", color="white", fontsize=11)
         right.barh(y, s["p50"], 0.55, color=BAR)
         right.annotate(f"{s['p50']:.1f}", (s["p50"], y), xytext=(4, 0), textcoords="offset points", va="center",
-                       color=INK, fontsize=9)
+                       color=INK, fontsize=11)
     left.set_xlim(0, 105)
     right.margins(x=0.15)
-    left.set_yticks(range(len(models)), [labels[m] for m in models])
-    left.invert_yaxis()
+    names = [textwrap.fill(labels[m], 13) if narrow else labels[m] for m in models]
+    for axes in (left, right) if narrow else (left,):
+        axes.set_yticks(range(len(models)), names)
+        axes.invert_yaxis()
     figure.tight_layout()
     figure.savefig(path)
     plt.close(figure)
@@ -184,6 +191,7 @@ def write_report(config: Config, database: Path, root: Path) -> None:
     plots = root / "results/plots"
     plots.mkdir(parents=True, exist_ok=True)
     chart(summaries, labels, plots / "models.png")
+    chart(summaries, labels, plots / "models-phone.png", narrow=True)
     run_id = database.stem
     intro = (f"Run `{run_id}`: {len(tasks)} tasks × {repeats} repeats × {len(labels)} models on "
              f"{environment['gpu']}, temperature {settings['temperature']}. Raw attempts with full traces: "

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 700" width="400" height="700" role="img" aria-labelledby="t d">
+<title id="t">How the router is tested</title>
+<desc id="d">Several models do the same practice tasks. A router uses the results to choose a model for each new task, and is compared with using one model for everything.</desc>
+<rect width="400" height="700" fill="#f3e9dc"/>
+<text x="200.0" y="40" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700" fill="#3b2a20" text-anchor="middle" >How the router is tested</text>
+<text x="200.0" y="70" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="400" fill="#715b4c" text-anchor="middle" >A router picks which model gets each task</text>
+<rect id="b1" x="20" y="96" width="360" height="94" rx="16" fill="#fbf6ee" stroke="#dcc7ad" stroke-width="1.5"/>
+<text x="200.0" y="125.8" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700" fill="#3b2a20" text-anchor="middle" data-box="b1" >1.  Practice tasks</text>
+<text x="200.0" y="148.2" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="400" fill="#3b2a20" text-anchor="middle" data-box="b1" >Every model does the same ones,</text>
+<text x="200.0" y="170.8" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="400" fill="#3b2a20" text-anchor="middle" data-box="b1" >with the same tools</text>
+<marker id="m935625" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#935625"/></marker>
+<line x1="200" y1="194" x2="200" y2="218" stroke="#935625" stroke-width="2.5" marker-end="url(#m935625)"/>
+<rect id="b2" x="20" y="222" width="360" height="94" rx="16" fill="#fbf6ee" stroke="#dcc7ad" stroke-width="1.5"/>
+<text x="200.0" y="251.8" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700" fill="#3b2a20" text-anchor="middle" data-box="b2" >2.  Record the results</text>
+<text x="200.0" y="274.2" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="400" fill="#3b2a20" text-anchor="middle" data-box="b2" >Was it right? How long did it take?</text>
+<text x="200.0" y="296.8" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="400" fill="#3b2a20" text-anchor="middle" data-box="b2" >How much power?</text>
+<marker id="m935625" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#935625"/></marker>
+<line x1="200" y1="320" x2="200" y2="344" stroke="#935625" stroke-width="2.5" marker-end="url(#m935625)"/>
+<text x="200.0" y="372" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700" fill="#3b2a20" text-anchor="middle" >3.  New tasks the router hasn’t seen</text>
+<rect id="b3" x="20" y="392" width="360" height="96" rx="16" fill="#fbf6ee" stroke="#935625" stroke-width="2"/>
+<text x="200.0" y="422.8" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700" fill="#935625" text-anchor="middle" data-box="b3" >With the router</text>
+<text x="200.0" y="445.2" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="400" fill="#3b2a20" text-anchor="middle" data-box="b3" >picks a model for</text>
+<text x="200.0" y="467.8" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="400" fill="#3b2a20" text-anchor="middle" data-box="b3" >each type of task</text>
+<rect id="b4" x="20" y="502" width="360" height="96" rx="16" fill="#fbf6ee" stroke="#6f4b36" stroke-width="2"/>
+<text x="200.0" y="532.8" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700" fill="#6f4b36" text-anchor="middle" data-box="b4" >Without it</text>
+<text x="200.0" y="555.2" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="400" fill="#3b2a20" text-anchor="middle" data-box="b4" >one model does</text>
+<text x="200.0" y="577.8" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="400" fill="#3b2a20" text-anchor="middle" data-box="b4" >every task</text>
+<marker id="m715b4c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#715b4c"/></marker>
+<line x1="200" y1="602" x2="200" y2="630" stroke="#715b4c" stroke-width="2.5" marker-end="url(#m715b4c)"/>
+<rect id="b5" x="60" y="634" width="280" height="44" rx="16" fill="#6f4b36" stroke="#6f4b36" stroke-width="1.5"/>
+<text x="200.0" y="661.6" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="400" fill="#fbf6ee" text-anchor="middle" data-box="b5" >Compare the two</text>
+</svg>
