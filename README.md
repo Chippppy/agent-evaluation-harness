@@ -31,8 +31,9 @@ here is recalculated from it by [`tests/test_findings.py`](tests/test_findings.p
   and four by Inkling, which kept trying new calls instead of answering.
 - **Error recovery separated the models.** Muse Glimmer answered 23 of 30 error-recovery
   tasks; the others 28 to 30.
-- **The result repeats.** A second complete run gave the same outcome, answer and number of
-  calls on all 360 attempts.
+- **The result repeats.** An earlier complete run of the same tasks and settings
+  ([outcomes](results/earlier-run-outcomes.csv)) gave the same outcome, answer and number of
+  calls on all 360 attempts. Timings were not compared.
 
 The task set is too easy for the strongest models: it can show that a model struggles, but
 not which of two good ones is better.

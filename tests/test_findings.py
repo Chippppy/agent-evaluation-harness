@@ -1,5 +1,6 @@
 """The published numbers must follow from the committed run database."""
 
+import csv
 import json
 import re
 import shutil
@@ -97,6 +98,15 @@ def test_failure_claims():
                 for m in ("muse", "qwen-q6", "qwen-q4", "inkling")}
     says(f"Muse Glimmer answered {recovery.pop('muse')} of 30")
     says(f"the others {min(recovery.values())} to {max(recovery.values())}")
+
+
+def test_the_earlier_run_had_the_same_outcomes():
+    columns = "model task_id repeat status success calls answer".split()
+    with (ROOT / "results/earlier-run-outcomes.csv").open(newline="") as handle:
+        earlier = [[row[c] for c in columns] for row in csv.DictReader(handle)]
+    now = [["" if row[c] is None else str(row[c]) for c in columns] for row in ROWS]
+    assert sorted(earlier) == sorted(now) and len(now) == 360
+    says("gave the same outcome, answer and number of calls on all 360 attempts")
 
 
 def test_report_regenerates_exactly(tmp_path):

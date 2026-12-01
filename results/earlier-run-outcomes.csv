@@ -1,0 +1,361 @@
+model,task_id,repeat,status,success,calls,answer
+inkling,dl01,1,answered,1,1,4
+inkling,dl01,2,answered,1,2,4
+inkling,dl01,3,answered,1,2,4
+inkling,dl02,1,answered,1,1,1
+inkling,dl02,2,answered,1,1,1
+inkling,dl02,3,answered,1,1,1
+inkling,dl03,1,answered,1,1,76000
+inkling,dl03,2,answered,1,1,76000
+inkling,dl03,3,answered,1,1,76000
+inkling,dl04,1,answered,1,1,Dock sensor
+inkling,dl04,2,answered,1,1,Dock sensor
+inkling,dl04,3,answered,1,1,Dock sensor
+inkling,dl05,1,answered,1,2,8
+inkling,dl05,2,answered,1,2,8
+inkling,dl05,3,answered,1,2,8
+inkling,dl06,1,answered,1,2,Tom Okafor
+inkling,dl06,2,answered,1,2,Tom Okafor
+inkling,dl06,3,answered,1,2,Tom Okafor
+inkling,dl07,1,answered,1,2,95
+inkling,dl07,2,answered,1,2,95
+inkling,dl07,3,answered,1,2,95
+inkling,dl08,1,answered,1,2,20
+inkling,dl08,2,answered,1,2,20
+inkling,dl08,3,answered,1,3,20
+inkling,dl09,1,answered,1,1,2
+inkling,dl09,2,answered,1,1,2
+inkling,dl09,3,answered,1,1,2
+inkling,dl10,1,answered,1,1,14272771
+inkling,dl10,2,answered,1,1,14272771
+inkling,dl10,3,answered,1,1,14272771
+inkling,er01,1,answered,1,2,25260
+inkling,er01,2,answered,1,2,25260
+inkling,er01,3,answered,1,2,25260
+inkling,er02,1,answered,1,2,8
+inkling,er02,2,answered,1,3,8
+inkling,er02,3,answered,1,3,8
+inkling,er03,1,answered,1,2,6
+inkling,er03,2,answered,1,2,6
+inkling,er03,3,answered,1,2,6
+inkling,er04,1,answered,1,2,30
+inkling,er04,2,answered,1,2,30
+inkling,er04,3,answered,1,2,30
+inkling,er05,1,answered,1,1,undefined
+inkling,er05,2,answered,1,2,undefined
+inkling,er05,3,answered,1,2,undefined
+inkling,er06,1,answered,1,8,not found
+inkling,er06,2,answered,1,7,not found
+inkling,er06,3,answered,1,9,not found
+inkling,er07,1,answered,1,4,163000
+inkling,er07,2,step_limit,0,12,
+inkling,er07,3,step_limit,0,11,
+inkling,er08,1,answered,1,5,Daniel Reyes
+inkling,er08,2,answered,1,6,Daniel Reyes
+inkling,er08,3,answered,1,5,Daniel Reyes
+inkling,er09,1,answered,1,5,375000
+inkling,er09,2,answered,1,6,375000
+inkling,er09,3,answered,1,3,375000
+inkling,er10,1,answered,1,3,not found
+inkling,er10,2,answered,1,2,not found
+inkling,er10,3,answered,1,3,not found
+inkling,ms01,1,answered,1,3,905000
+inkling,ms01,2,answered,1,3,905000
+inkling,ms01,3,answered,1,3,905000
+inkling,ms02,1,answered,1,4,16.1%
+inkling,ms02,2,answered,1,4,16.1%
+inkling,ms02,3,answered,1,5,16.1%
+inkling,ms03,1,answered,1,9,Saltbush Robotics
+inkling,ms03,2,answered,1,9,Saltbush Robotics
+inkling,ms03,3,answered,1,7,Saltbush Robotics
+inkling,ms04,1,answered,1,3,50500
+inkling,ms04,2,answered,1,2,50500
+inkling,ms04,3,answered,1,2,50500
+inkling,ms05,1,answered,1,2,3370
+inkling,ms05,2,answered,1,3,3370
+inkling,ms05,3,answered,1,3,3370
+inkling,ms06,1,answered,1,2,30530
+inkling,ms06,2,step_limit,0,12,
+inkling,ms06,3,step_limit,0,10,
+inkling,ms07,1,answered,1,1,Elif Kaya; Farid Haddad; Kira Novak
+inkling,ms07,2,answered,1,1,Elif Kaya; Farid Haddad; Kira Novak
+inkling,ms07,3,answered,1,1,Elif Kaya; Farid Haddad; Kira Novak
+inkling,ms08,1,answered,1,8,34
+inkling,ms08,2,answered,1,7,34
+inkling,ms08,3,answered,1,7,34
+inkling,ms09,1,answered,1,5,7.25
+inkling,ms09,2,answered,1,5,7.25
+inkling,ms09,3,answered,1,5,7.25
+inkling,ms10,1,answered,1,7,990000
+inkling,ms10,2,answered,1,7,990000
+inkling,ms10,3,answered,1,7,990000
+muse,dl01,1,answered,1,4,4
+muse,dl01,2,answered,1,5,4
+muse,dl01,3,answered,1,1,4
+muse,dl02,1,answered,1,5,1
+muse,dl02,2,answered,1,3,1
+muse,dl02,3,answered,1,5,1
+muse,dl03,1,answered,1,1,76000
+muse,dl03,2,answered,1,1,76000
+muse,dl03,3,answered,1,1,76000
+muse,dl04,1,answered,1,3,Dock sensor
+muse,dl04,2,answered,1,2,Dock sensor
+muse,dl04,3,step_limit,0,8,
+muse,dl05,1,answered,1,4,8
+muse,dl05,2,answered,1,4,8
+muse,dl05,3,answered,1,5,8
+muse,dl06,1,answered,1,4,Tom Okafor
+muse,dl06,2,answered,1,2,Tom Okafor
+muse,dl06,3,answered,1,4,Tom Okafor
+muse,dl07,1,answered,1,2,95
+muse,dl07,2,answered,1,2,95
+muse,dl07,3,answered,1,2,95
+muse,dl08,1,answered,1,4,20
+muse,dl08,2,answered,1,2,20
+muse,dl08,3,answered,1,4,20
+muse,dl09,1,answered,1,1,2
+muse,dl09,2,answered,1,7,2
+muse,dl09,3,answered,1,1,2
+muse,dl10,1,answered,1,1,14272771
+muse,dl10,2,answered,1,1,14272771
+muse,dl10,3,answered,1,1,14272771
+muse,er01,1,answered,1,2,25260
+muse,er01,2,answered,1,2,25260
+muse,er01,3,answered,1,2,25260
+muse,er02,1,answered,1,2,8
+muse,er02,2,answered,1,2,8
+muse,er02,3,answered,1,2,8
+muse,er03,1,answered,1,2,6
+muse,er03,2,answered,1,2,6
+muse,er03,3,answered,1,3,6
+muse,er04,1,answered,1,3,30
+muse,er04,2,answered,1,6,30
+muse,er04,3,answered,1,4,30
+muse,er05,1,answered,1,2,undefined
+muse,er05,2,step_limit,0,8,
+muse,er05,3,answered,1,4,undefined
+muse,er06,1,step_limit,0,8,
+muse,er06,2,answered,1,5,not found
+muse,er06,3,answered,1,8,not found
+muse,er07,1,answered,1,10,163000
+muse,er07,2,step_limit,0,8,
+muse,er07,3,step_limit,0,14,
+muse,er08,1,answered,1,6,Daniel Reyes
+muse,er08,2,answered,1,6,Daniel Reyes
+muse,er08,3,answered,1,5,Daniel Reyes
+muse,er09,1,step_limit,0,8,
+muse,er09,2,answered,1,5,375000
+muse,er09,3,step_limit,0,8,
+muse,er10,1,step_limit,0,8,
+muse,er10,2,answered,1,6,not found
+muse,er10,3,answered,1,4,not found
+muse,ms01,1,answered,1,5,905000
+muse,ms01,2,answered,1,5,905000
+muse,ms01,3,answered,1,5,905000
+muse,ms02,1,answered,1,6,16.1
+muse,ms02,2,answered,1,6,16.1
+muse,ms02,3,answered,1,5,16.1
+muse,ms03,1,answered,1,9,Saltbush Robotics
+muse,ms03,2,answered,1,9,Saltbush Robotics
+muse,ms03,3,answered,1,9,Saltbush Robotics
+muse,ms04,1,answered,1,2,50500
+muse,ms04,2,answered,1,2,50500
+muse,ms04,3,answered,1,2,50500
+muse,ms05,1,answered,1,1,3370
+muse,ms05,2,answered,1,1,3370
+muse,ms05,3,answered,1,1,3370
+muse,ms06,1,answered,1,1,30530
+muse,ms06,2,answered,1,2,30530
+muse,ms06,3,answered,1,1,30530
+muse,ms07,1,answered,1,4,Elif Kaya; Farid Haddad; Kira Novak
+muse,ms07,2,answered,1,5,Elif Kaya; Farid Haddad; Kira Novak
+muse,ms07,3,step_limit,0,8,
+muse,ms08,1,answered,1,5,34
+muse,ms08,2,answered,1,5,34
+muse,ms08,3,answered,1,5,34
+muse,ms09,1,answered,1,5,7.25
+muse,ms09,2,answered,1,5,7.25
+muse,ms09,3,answered,1,5,7.25
+muse,ms10,1,answered,1,7,990000
+muse,ms10,2,answered,1,7,990000
+muse,ms10,3,answered,1,7,990000
+qwen-q4,dl01,1,answered,1,1,4
+qwen-q4,dl01,2,answered,1,3,4
+qwen-q4,dl01,3,answered,1,1,4
+qwen-q4,dl02,1,answered,1,1,1
+qwen-q4,dl02,2,answered,1,1,1
+qwen-q4,dl02,3,answered,1,1,1
+qwen-q4,dl03,1,answered,1,1,76000
+qwen-q4,dl03,2,answered,1,1,76000
+qwen-q4,dl03,3,answered,1,1,76000
+qwen-q4,dl04,1,answered,1,1,Dock sensor
+qwen-q4,dl04,2,answered,1,1,Dock sensor
+qwen-q4,dl04,3,answered,1,1,Dock sensor
+qwen-q4,dl05,1,answered,1,2,8
+qwen-q4,dl05,2,answered,1,2,8
+qwen-q4,dl05,3,answered,1,2,8
+qwen-q4,dl06,1,answered,1,2,Tom Okafor
+qwen-q4,dl06,2,answered,1,2,Tom Okafor
+qwen-q4,dl06,3,answered,1,2,Tom Okafor
+qwen-q4,dl07,1,answered,1,2,95
+qwen-q4,dl07,2,answered,1,2,95
+qwen-q4,dl07,3,answered,1,2,95
+qwen-q4,dl08,1,answered,1,2,20
+qwen-q4,dl08,2,answered,1,2,20
+qwen-q4,dl08,3,answered,1,2,20
+qwen-q4,dl09,1,answered,1,1,2
+qwen-q4,dl09,2,answered,1,1,2
+qwen-q4,dl09,3,answered,1,1,2
+qwen-q4,dl10,1,answered,1,1,14272771
+qwen-q4,dl10,2,answered,1,1,14272771
+qwen-q4,dl10,3,answered,1,1,14272771
+qwen-q4,er01,1,answered,1,2,25260
+qwen-q4,er01,2,answered,1,2,25260
+qwen-q4,er01,3,answered,1,2,25260
+qwen-q4,er02,1,answered,1,2,8
+qwen-q4,er02,2,answered,1,2,8
+qwen-q4,er02,3,answered,1,2,8
+qwen-q4,er03,1,answered,1,1,6
+qwen-q4,er03,2,answered,1,1,6
+qwen-q4,er03,3,answered,1,1,6
+qwen-q4,er04,1,answered,1,3,30
+qwen-q4,er04,2,answered,1,3,30
+qwen-q4,er04,3,answered,1,3,30
+qwen-q4,er05,1,answered,0,2,
+qwen-q4,er05,2,answered,1,2,undefined
+qwen-q4,er05,3,answered,1,2,undefined
+qwen-q4,er06,1,answered,1,2,not found
+qwen-q4,er06,2,answered,1,3,not found
+qwen-q4,er06,3,answered,1,3,not found
+qwen-q4,er07,1,answered,1,2,163000
+qwen-q4,er07,2,answered,1,1,163000
+qwen-q4,er07,3,answered,1,1,163000
+qwen-q4,er08,1,answered,1,4,Daniel Reyes
+qwen-q4,er08,2,answered,1,4,Daniel Reyes
+qwen-q4,er08,3,answered,1,4,Daniel Reyes
+qwen-q4,er09,1,answered,1,3,375000
+qwen-q4,er09,2,answered,1,4,375000
+qwen-q4,er09,3,answered,1,3,375000
+qwen-q4,er10,1,answered,1,2,not found
+qwen-q4,er10,2,answered,1,2,not found
+qwen-q4,er10,3,answered,1,2,not found
+qwen-q4,ms01,1,answered,1,4,905000
+qwen-q4,ms01,2,answered,1,3,905000
+qwen-q4,ms01,3,answered,1,3,905000
+qwen-q4,ms02,1,answered,1,4,16.1
+qwen-q4,ms02,2,answered,1,4,16.1
+qwen-q4,ms02,3,answered,1,4,16.1
+qwen-q4,ms03,1,answered,1,9,Saltbush Robotics
+qwen-q4,ms03,2,answered,1,10,Saltbush Robotics
+qwen-q4,ms03,3,answered,1,9,Saltbush Robotics
+qwen-q4,ms04,1,answered,1,2,50500
+qwen-q4,ms04,2,answered,1,2,50500
+qwen-q4,ms04,3,answered,1,1,50500
+qwen-q4,ms05,1,answered,1,1,3370
+qwen-q4,ms05,2,answered,1,1,3370
+qwen-q4,ms05,3,answered,1,1,3370
+qwen-q4,ms06,1,answered,1,1,30530
+qwen-q4,ms06,2,answered,1,1,30530
+qwen-q4,ms06,3,answered,1,1,30530
+qwen-q4,ms07,1,answered,1,1,Elif Kaya; Farid Haddad; Kira Novak
+qwen-q4,ms07,2,answered,1,1,Elif Kaya;Farid Haddad;Kira Novak
+qwen-q4,ms07,3,answered,1,1,Elif Kaya;Farid Haddad;Kira Novak
+qwen-q4,ms08,1,answered,1,3,34
+qwen-q4,ms08,2,answered,1,3,34
+qwen-q4,ms08,3,answered,1,3,34
+qwen-q4,ms09,1,answered,1,4,7.25
+qwen-q4,ms09,2,answered,1,4,7.25
+qwen-q4,ms09,3,answered,1,4,7.25
+qwen-q4,ms10,1,answered,1,7,990000
+qwen-q4,ms10,2,answered,1,7,990000
+qwen-q4,ms10,3,answered,1,7,990000
+qwen-q6,dl01,1,answered,1,1,4
+qwen-q6,dl01,2,answered,1,1,4
+qwen-q6,dl01,3,answered,1,1,4
+qwen-q6,dl02,1,answered,1,1,1
+qwen-q6,dl02,2,answered,1,1,1
+qwen-q6,dl02,3,answered,1,1,1
+qwen-q6,dl03,1,answered,1,1,76000
+qwen-q6,dl03,2,answered,1,1,76000
+qwen-q6,dl03,3,answered,1,1,76000
+qwen-q6,dl04,1,answered,1,2,Dock sensor
+qwen-q6,dl04,2,answered,1,1,Dock sensor
+qwen-q6,dl04,3,answered,1,1,Dock sensor
+qwen-q6,dl05,1,answered,1,2,8
+qwen-q6,dl05,2,answered,1,2,8
+qwen-q6,dl05,3,answered,1,2,8
+qwen-q6,dl06,1,answered,1,2,Tom Okafor
+qwen-q6,dl06,2,answered,1,2,Tom Okafor
+qwen-q6,dl06,3,answered,1,2,Tom Okafor
+qwen-q6,dl07,1,answered,1,2,95
+qwen-q6,dl07,2,answered,1,2,95
+qwen-q6,dl07,3,answered,1,2,95
+qwen-q6,dl08,1,answered,1,2,20
+qwen-q6,dl08,2,answered,1,2,20
+qwen-q6,dl08,3,answered,1,2,20
+qwen-q6,dl09,1,answered,1,1,2
+qwen-q6,dl09,2,answered,1,1,2
+qwen-q6,dl09,3,answered,1,1,2
+qwen-q6,dl10,1,answered,1,1,14272771
+qwen-q6,dl10,2,answered,1,1,14272771
+qwen-q6,dl10,3,answered,1,1,14272771
+qwen-q6,er01,1,answered,1,2,25260
+qwen-q6,er01,2,answered,1,2,25260
+qwen-q6,er01,3,answered,1,2,25260
+qwen-q6,er02,1,answered,1,2,8
+qwen-q6,er02,2,answered,1,2,8
+qwen-q6,er02,3,answered,1,2,8
+qwen-q6,er03,1,answered,1,1,6
+qwen-q6,er03,2,answered,1,1,6
+qwen-q6,er03,3,answered,1,1,6
+qwen-q6,er04,1,answered,1,3,30
+qwen-q6,er04,2,answered,1,3,30
+qwen-q6,er04,3,answered,1,3,30
+qwen-q6,er05,1,answered,1,2,undefined
+qwen-q6,er05,2,answered,1,2,undefined
+qwen-q6,er05,3,answered,1,2,undefined
+qwen-q6,er06,1,answered,1,5,not found
+qwen-q6,er06,2,answered,1,3,not found
+qwen-q6,er06,3,answered,1,3,not found
+qwen-q6,er07,1,answered,1,1,163000
+qwen-q6,er07,2,answered,1,1,163000
+qwen-q6,er07,3,answered,1,1,163000
+qwen-q6,er08,1,answered,1,4,Daniel Reyes
+qwen-q6,er08,2,answered,1,4,Daniel Reyes
+qwen-q6,er08,3,answered,1,4,Daniel Reyes
+qwen-q6,er09,1,answered,1,3,375000
+qwen-q6,er09,2,answered,1,5,375000
+qwen-q6,er09,3,answered,1,2,375000
+qwen-q6,er10,1,answered,1,1,not found
+qwen-q6,er10,2,answered,1,1,not found
+qwen-q6,er10,3,answered,1,1,not found
+qwen-q6,ms01,1,answered,1,3,905000
+qwen-q6,ms01,2,answered,1,3,905000
+qwen-q6,ms01,3,answered,1,3,905000
+qwen-q6,ms02,1,answered,1,4,16.1
+qwen-q6,ms02,2,answered,1,4,16.1
+qwen-q6,ms02,3,answered,1,4,16.1
+qwen-q6,ms03,1,answered,1,10,Saltbush Robotics
+qwen-q6,ms03,2,answered,1,9,Saltbush Robotics
+qwen-q6,ms03,3,answered,1,9,Saltbush Robotics
+qwen-q6,ms04,1,answered,1,2,50500
+qwen-q6,ms04,2,answered,1,2,50500
+qwen-q6,ms04,3,answered,1,2,50500
+qwen-q6,ms05,1,answered,1,1,3370
+qwen-q6,ms05,2,answered,1,1,3370
+qwen-q6,ms05,3,answered,1,1,3370
+qwen-q6,ms06,1,answered,1,1,30530
+qwen-q6,ms06,2,answered,1,1,30530
+qwen-q6,ms06,3,answered,1,1,30530
+qwen-q6,ms07,1,answered,1,1,Elif Kaya; Farid Haddad; Kira Novak
+qwen-q6,ms07,2,answered,1,1,Elif Kaya;Farid Haddad;Kira Novak
+qwen-q6,ms07,3,answered,1,1,Elif Kaya;Farid Haddad;Kira Novak
+qwen-q6,ms08,1,answered,1,3,34
+qwen-q6,ms08,2,answered,1,3,34
+qwen-q6,ms08,3,answered,1,3,34
+qwen-q6,ms09,1,answered,1,4,7.25
+qwen-q6,ms09,2,answered,1,4,7.25
+qwen-q6,ms09,3,answered,1,4,7.25
+qwen-q6,ms10,1,answered,1,7,990000
+qwen-q6,ms10,2,answered,1,7,990000
+qwen-q6,ms10,3,answered,1,7,990000
