@@ -132,9 +132,9 @@ router did not learn from.
 
 ## Reproduce the numbers
 
-![The demo: checking the tasks, rebuilding the report from the committed attempts, and the router comparison](docs/assets/agent-eval-demo.gif)
+![The demo: the task checks, the scorecard for four models, and each dispatcher policy compared with using one model](docs/assets/agent-eval-demo.gif)
 
-*Real command output, replayed at reading speed: the committed attempts are turned back into tables. No model is run here.*
+*Recorded from real commands; the charts and tables are drawn from what they produced. No model is run here.*
 
 Requires [uv](https://docs.astral.sh/uv/).
 
