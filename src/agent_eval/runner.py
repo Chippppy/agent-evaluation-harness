@@ -91,7 +91,7 @@ class Runner:
         gpu, driver, memory = nvidia_smi("name,driver_version,memory.total")
         self.store.set("fingerprint", self.fingerprint())
         self.store.set("settings", self.config.settings.model_dump())
-        self.store.set("environment", {
+        current = {
             "started": datetime.now(UTC).isoformat(timespec="seconds"),
             # The run writes under results/, so that folder does not count as a change to the code.
             "git_commit": git("rev-parse", "HEAD"),
@@ -99,7 +99,12 @@ class Runner:
             "gpu": gpu, "gpu_memory_mib": int(memory), "driver": driver, "platform": platform.platform(),
             "python": platform.python_version(),
             "packages": {name: version(name) for name in ("httpx", "pydantic", "jsonschema")},
-        })
+        }
+        # The first session's conditions are kept; later ones are added beside them, never over them.
+        if self.store.get("environment") is None:
+            self.store.set("environment", current)
+        else:
+            self.store.set("resumed", [*self.store.get("resumed", []), current])
 
     def model_info(self, name: str) -> dict:
         model = self.config.models[name]

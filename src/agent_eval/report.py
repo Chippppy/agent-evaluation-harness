@@ -126,12 +126,23 @@ def chart(summaries: dict[str, dict], labels: dict[str, str], path: Path) -> Non
     plt.close(figure)
 
 
+def resume_note(first: dict, later: list[dict]) -> str:
+    """Whether the attempts of a resumed run can be treated as one set of measurements."""
+    changed = sorted({key for session in later for key, value in session.items()
+                      if key != "started" and value != first.get(key)})
+    times = f"Resumed {len(later)} time{'s' if len(later) > 1 else ''}"
+    if changed:
+        return f"{times}. These changed between sessions: {', '.join(changed)}."
+    return f"{times}, with the same code and hardware."
+
+
 def write_report(config: Config, database: Path, root: Path) -> None:
     if not database.exists():
         raise SystemExit(f"no run database at {database}")
     store = Store(database)
     results, models, environment = store.results(), store.models(), store.get("environment")
     settings, planned = store.get("settings"), store.get("planned")
+    resumed = store.get("resumed", [])
     store.close()
     if not results:
         raise SystemExit("the run has no results")
@@ -176,6 +187,8 @@ def write_report(config: Config, database: Path, root: Path) -> None:
              f"`results/{run_id}.sqlite`.")
     if absent:
         intro += f" Configured but not measured: {', '.join(absent)}."
+    if resumed:
+        intro += " " + resume_note(environment, resumed)
 
     def body(prefix: str) -> str:
         return "\n\n".join([

@@ -39,3 +39,6 @@ flowchart LR
 
 A run records a fingerprint of the tasks, system prompt and settings. Resuming with
 different ones is refused, so results from different conditions cannot mix.
+
+The commit, driver and hardware of the first session are kept. Each resume adds its own
+record beside them, and the report says whether anything changed in between.

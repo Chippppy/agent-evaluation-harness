@@ -126,7 +126,26 @@ def test_the_run_records_whether_the_code_was_committed(project):
     assert store.get("environment")["git_uncommitted_changes"] is False
     (root / "tasks/extra.txt").write_text("changed")
     runner.run(["good"], 1, limit=2)
-    assert store.get("environment")["git_uncommitted_changes"] is True
+    # Resuming must not rewrite the conditions the earlier attempts ran under.
+    assert store.get("environment")["git_uncommitted_changes"] is False
+    [later] = store.get("resumed")
+    assert later["git_uncommitted_changes"] is True
+
+
+def test_report_says_when_a_run_was_resumed_under_different_conditions(project):
+    root, make, _ = project
+    runner, store, config = make()
+    runner.run(["good"], 1, limit=3)
+    database = root / "results/r1.sqlite"
+    write_report(config, database, root)
+    assert "resumed" not in (root / "docs/results.md").read_text()
+    runner.run(["good"], 1, limit=3)
+    write_report(config, database, root)
+    text = (root / "docs/results.md").read_text()
+    assert "Resumed 1 time, with the same code and hardware." in text
+    store.set("resumed", [{**store.get("environment"), "driver": "999.0"}])
+    write_report(config, database, root)
+    assert "Resumed 1 time. These changed between sessions: driver." in (root / "docs/results.md").read_text()
 
 
 def test_resume_does_only_what_is_missing(project):
