@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Thirty tool-using tasks, four local models, and a router that had to earn its place.">
+    <meta name="description" content="Thirty tool-using tasks, four local models, and a test of whether adding a router is worth it.">
     <title>Is a model router worth it? Measuring tool use on local models — Write-up</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -55,21 +55,21 @@
             </header>
 
             <div class="post-body container">
-                <h2>The short version</h2>
-                <p>Different AI models are good at different jobs, so it is tempting to put a dispatcher in front that picks one for each task. This project gives every model the same jobs, lets the dispatcher learn from the scores, and then asks whether it beats simply using one model.</p>
+                <h2>What this is</h2>
+                <p>AI models are good at different things, so it is tempting to add a router that picks a model for each task. This project gives every model the same tasks, lets the router learn from the results, and then checks whether it does better than using one model.</p>
                 <figure class="post-figure">
-                    <img src="../assets/dispatcher-explainer.svg" alt="Every model does the same practice jobs, then a dispatcher is compared with using one model for everything" loading="lazy">
-                    <figcaption>Practice round, scorecard, then new jobs.</figcaption>
+                    <img src="../assets/router-explainer.svg" alt="Every model does the same practice tasks, then a router is compared with using one model" loading="lazy">
+                    <figcaption>How the router is tested.</figcaption>
                 </figure>
 
-                <h2>Why test it</h2>
+                <h2>The question</h2>
                 <p>A common design for local agents sends each task to whichever model suits it. That is only worth the complexity if it measurably beats picking one model and keeping it. I wanted to find out on my own hardware.</p>
 
-                <h2>How the test runs</h2>
+                <h2>How the test works</h2>
                 <p>The harness runs 30 tasks in three groups: single lookups, multi-step questions and error recovery, where tools fail on purpose, names are wrong or the answer does not exist. The tools are a calculator, search over invented documents and a read-only SQL database. Each task has a reference solution that the tests execute, so every task is known to be solvable. Four models of 26B to 30B each attempted every task 3 times: 360 attempts, scored by exact or numeric match.</p>
                 <p>Routers are fitted on half of the tasks and scored on the other half. They see only the task's category, and fall back to another model if one gives no usable answer.</p>
 
-                <h2>The scorecard</h2>
+                <h2>Results</h2>
                 <figure class="post-figure">
                     <img src="../assets/agent-eval-models.png" alt="Bar charts of success rate and median seconds per task for four models" loading="lazy">
                     <figcaption>All 30 tasks. Intervals resample whole tasks.</figcaption>
@@ -84,12 +84,12 @@
                 </table></div>
                 <p>Routing gained no accuracy: the router and either Qwen model alone answered 45 of 45. On time and energy the answer depends on what you compare it with. If you choose one model from the training tasks, as you would in practice, you pick Q6_K, and the router beats it: 1.9 seconds against 2.2, and less GPU energy. But using Q4_K_M for everything, which only looks like the obvious choice with hindsight, beats them both and needs no router. The replay also ignores the seconds it takes to swap models on a single card, which counts heavily against routing in practice.</p>
 
-                <h2>Takeaways</h2>
-                <p>Every tool call from every model was valid. The failures were behaviour: 13 of the 14 were a model circling, trying one call after another until the step limit ended it, mostly on tasks where something was broken or missing.</p>
-                <p>The test itself turned out to be too easy at the top. When the best model scores full marks, a router has little room to show value, so this result says "not much on these tasks", and no more than that. An unflattering result from a harness that can be rerun is still useful: it says what to build next.</p>
+                <h2>What I learned</h2>
+                <p>Every tool call from every model was valid. The problem was behaviour: in 13 of the 14 failures, the model kept trying tool calls until it hit the step limit, mostly on tasks where something was broken or missing.</p>
+                <p>The test itself turned out to be too easy at the top. When the best model scores full marks, a router has little room to show value, so this result says "not much on these tasks", and no more than that. A result like this is still useful, because it shows what to improve next.</p>
                 <p><em>Disclosure:</em> this project, including the tasks, was written with AI coding agents. The first version reported perfect scores from a stand-in that only repeated the question; an audit found this and led to the rebuild.</p>
 
-                <h2>Next round</h2>
+                <h2>What's next</h2>
                 <p>Harder tasks that the strongest model sometimes fails, a genuinely small model so that routing has a cheap option, a hosted model for comparison, and a router that classifies the prompt itself instead of being told the category.</p>
                 <div class="post-cta"><a class="btn btn--primary" href="https://github.com/Chippppy/agent-evaluation-harness" rel="noopener noreferrer" target="_blank">Source code</a></div>
             </div>

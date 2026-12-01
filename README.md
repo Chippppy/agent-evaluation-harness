@@ -1,43 +1,41 @@
 # Agent Evaluation Harness and Router
 
-> *Four local models walk through the same thirty jobs. Is it worth hiring someone to decide who does what?*
+## What this is
 
-## The short explanation
+An AI **agent** is a model that can use tools to get a task done: search a document, query a database, do a calculation, and try again when something goes wrong.
 
-An AI **agent** is a model that can use tools to finish a job: look something up in a document, query a database, do a sum, and try again when something fails.
+Models are good at different things, so some systems add a **router**, which picks a model for each task. That adds complexity. This project gives every model the same tasks, lets the router learn from the results, then tests it on new tasks against just using one model for everything.
 
-Different models are good at different things, so a popular idea is to put a **dispatcher** in front: it looks at each job and hands it to whichever model should do best. That sounds clever, but it adds moving parts. So this project gives every model the same practice jobs, lets the dispatcher learn from the scores, then tests it on new jobs against the simple alternative of always using one model.
+![Every model does the same practice tasks, the results are recorded, and a router is compared with using one model](docs/assets/router-explainer.svg)
 
-![Every model does the same practice jobs, a scorecard is kept, and a dispatcher is compared with using one model for everything](docs/assets/dispatcher-explainer.svg)
-
-## So, was it worth it?
+## Is a router worth it?
 
 From [`results/main.sqlite`](results/main.sqlite): 360 attempts on one RTX 5090. Every figure
 here is recalculated from it by [`tests/test_findings.py`](tests/test_findings.py).
 
-- **Routing improved no one's accuracy.** On the test tasks the learned router answered 45 of
+- **The router didn't improve accuracy.** On the test tasks the learned router answered 45 of
   45, as did either Qwen model used alone.
 - **Whether it saved time depends on the comparison.** Choosing one model from the training
   tasks, as you would in practice, picks Qwen Q6_K, the only one with no training failures.
   The router beat that: 1.9 s against 2.2 s on average, and 0.274 Wh of GPU energy against
   0.327 Wh per task. But always using Qwen Q4_K_M, which looks best only with hindsight,
   was quicker still at 1.8 s and 0.252 Wh.
-- **Quantisation cost little here.** Over all tasks Qwen Q4_K_M answered 89 of 90 correctly
+- **The smaller Qwen file did almost as well.** Over all tasks Qwen Q4_K_M answered 89 of 90 correctly
   against 90 of 90 for Q6_K, using 0.255 Wh per task against 0.314 Wh. Its one miss gave the
   right words but left out the required `ANSWER:` line.
-- **Failures were mostly loops, not bad calls.** No attempt by any model made an invalid
+- **Most failures were a model repeating itself.** No attempt by any model made an invalid
   tool call. 13 of the 14 failures ran into the eight-step limit: nine by Muse Glimmer
   and four by Inkling, which kept trying new calls instead of answering.
-- **Error recovery separated the models.** Muse Glimmer answered 23 of 30 error-recovery
+- **The biggest differences were on tasks where something goes wrong.** Muse Glimmer answered 23 of 30 error-recovery
   tasks; the others 28 to 30.
-- **The result repeats.** An earlier complete run of the same tasks and settings
+- **A second run gave the same results.** An earlier complete run of the same tasks and settings
   ([outcomes](results/earlier-run-outcomes.csv)) gave the same outcome, answer and number of
   calls on all 360 attempts. Timings were not compared.
 
 The task set is too easy for the strongest models: it can show that a model struggles, but
 not which of two good ones is better.
 
-## The full scorecard
+## Full results
 
 <!-- results:start -->
 Run `main`: 30 tasks × 3 repeats × 4 models on NVIDIA GeForce RTX 5090, temperature 0.6. Raw attempts with full traces: `results/main.sqlite`.
@@ -95,7 +93,7 @@ First choice per category:
 | er06 | 1/12 |
 <!-- results:end -->
 
-## What the models are asked to do
+## The tasks
 
 | Category | What it tests | Count |
 |---|---|---|
@@ -108,7 +106,7 @@ search and reading over ten invented documents, and read-only SQL over a small i
 database. Every task carries a reference solution, which the tests execute through the real
 tools to show that the task is solvable and its expected answer follows.
 
-## How the test is run
+## How it works
 
 How well do local models handle tool-using tasks, and does routing each task to a model
 chosen from past measurements beat always using one model?
@@ -130,11 +128,11 @@ router did not learn from.
   the model with the best training success, then the lowest latency. Every policy falls
   back to another model if one gives no usable answer.
 
-## Reproduce the numbers
+## Running it
 
-![The demo: the task checks, the scorecard for four models, and each dispatcher policy compared with using one model](docs/assets/agent-eval-demo.gif)
+![The demo: task checks, results for four models, and the router compared with using one model](docs/assets/agent-eval-demo.gif)
 
-*Recorded from real commands; the charts and tables are drawn from what they produced. No model is run here.*
+*Made from the commands' real output. It doesn't run a model.*
 
 Requires [uv](https://docs.astral.sh/uv/).
 
@@ -155,7 +153,7 @@ make measure RUN=mine                                   # full run; repeat to re
 The runner starts one `llama-server` at a time. It refuses to start if the GPU is in use or
 its port is taken, and never stops other processes.
 
-## What this can't tell you
+## Limitations
 
 - **No hosted model has been measured.** The client works with any OpenAI-compatible
   endpoint, but the local-versus-hosted comparison is not done.
